@@ -1,0 +1,19 @@
+# Compiled output
+/dist
+/node_modules
+.tsconfig.tsbuildinfo
+
+# Environment variables
+.env
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Testing coverage
+/coverage
+
+# macOS metadata
+.DS_Store
