@@ -1,0 +1,88 @@
+### Sprint Board API REST Client File
+
+@baseUrl = http://localhost:3000
+
+### 1. Create a New Project (POST /projects)
+POST {{baseUrl}}/projects
+Content-Type: application/json
+
+{
+  "name": "Narix Labs Backend Intern Project",
+  "description": "Establish a production-ready task tracker NestJS + Prisma backend application."
+}
+
+###
+
+### 2. List All Projects (GET /projects)
+GET {{baseUrl}}/projects
+
+###
+
+### 3. Get Project by ID (GET /projects/:id)
+# Replace placeholder with a real Project UUID from the database seed or create endpoint
+@projectId = 6ca451f2-1279-4d2c-88bd-37597be7d1c1
+GET {{baseUrl}}/projects/{{projectId}}
+
+###
+
+### 4. Create Task under Project (POST /projects/:id/tasks)
+POST {{baseUrl}}/projects/{{projectId}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Build Integration Tests",
+  "description": "Construct automated integration suites verifying status machine flow rules.",
+  "priority": "medium",
+  "assignee": "Ayush Kumar"
+}
+
+###
+
+### 5. Advanced Project Tasks Query (GET /projects/:id/tasks)
+# Supports: status, priority, assignee, search, sort, order, page, limit
+GET {{baseUrl}}/projects/{{projectId}}/tasks?status=todo&priority=medium&search=Build&sort=createdAt&order=desc&page=1&limit=5
+
+###
+
+### 6. Get Single Task Details (GET /tasks/:id)
+# Replace placeholder with a real Task UUID
+@taskId = 12be9871-3312-421c-99d9-bb44d852a129
+GET {{baseUrl}}/tasks/{{taskId}}
+
+###
+
+### 7. Partial Update Task Generic Fields (PATCH /tasks/:id)
+PATCH {{baseUrl}}/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Build Integration & E2E Tests",
+  "description": "Construct automated integration suites verifying status transition flow rules.",
+  "assignee": "Ayush Kumar"
+}
+
+###
+
+### 8. Transition Task Status - Successful transition: todo -> in_progress (PATCH /tasks/:id/status)
+PATCH {{baseUrl}}/tasks/{{taskId}}/status
+Content-Type: application/json
+
+{
+  "status": "in_progress"
+}
+
+###
+
+### 9. Transition Task Status - FORBIDDEN transition: todo -> done (PATCH /tasks/:id/status)
+# This will throw 409 ConflictException as it violates allowed transition paths
+PATCH {{baseUrl}}/tasks/{{taskId}}/status
+Content-Type: application/json
+
+{
+  "status": "done"
+}
+
+###
+
+### 10. Delete Task (DELETE /tasks/:id)
+DELETE {{baseUrl}}/tasks/{{taskId}}
