@@ -1,0 +1,44 @@
+# version: '3.8'
+
+services:
+  # Database container service
+  db:
+    image: postgres:15-alpine
+    container_name: sprint_board_db_container
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+      POSTGRES_DB: sprint_board_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sprint_board_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Application container service
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sprint_board_api_container
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: "postgresql://postgres:postgrespassword@db:5432/sprint_board_db?schema=public"
+      PORT: 3000
+      NODE_ENV: production
+    depends_on:
+      db:
+        condition: service_healthy
+    # Auto run migrations and database seed script before starting
+    command: >
+      sh -c "npx prisma db push && npx prisma db seed && node dist/src/main"
+
+volumes:
+  pgdata:
